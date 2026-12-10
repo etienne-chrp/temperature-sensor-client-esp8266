@@ -11,19 +11,28 @@
       "label": "build: temperature-sensor-client",
       "type": "shell",
       "command": "arduino-cli compile --libraries ./libraries --fqbn \"$FQBN\" --build-path output/temperature-sensor-client temperature-sensor-client",
-      "problemMatcher": [
-        "$gcc"
-      ],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      }
+      "problemMatcher": ["$gcc"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "build: temperature-sensor-home-assistant-mqtt",
+      "type": "shell",
+      "command": "arduino-cli compile --libraries ./libraries --fqbn \"$FQBN\" --build-path output/temperature-sensor-home-assistant-mqtt temperature-sensor-home-assistant-mqtt",
+      "problemMatcher": ["$gcc"],
+      "group": "build"
     },
     {
       "label": "upload: temperature-sensor-client",
       "type": "shell",
       "command": "arduino-cli upload --fqbn \"$FQBN\" --port \"$PORT\" --input-dir output/temperature-sensor-client temperature-sensor-client",
       "dependsOn": "build: temperature-sensor-client",
+      "problemMatcher": []
+    },
+    {
+      "label": "upload: temperature-sensor-home-assistant-mqtt",
+      "type": "shell",
+      "command": "arduino-cli upload --fqbn \"$FQBN\" --port \"$PORT\" --input-dir output/temperature-sensor-home-assistant-mqtt temperature-sensor-home-assistant-mqtt",
+      "dependsOn": "build: temperature-sensor-home-assistant-mqtt",
       "problemMatcher": []
     }
   ]
