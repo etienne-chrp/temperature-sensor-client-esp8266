@@ -1,5 +1,6 @@
 #include "conf/wifi-config.h"
 #include "conf/httpclient-config.h"
+#include "conf/sensor-config.h"
 
 #include <sensor-common.h>
 
@@ -13,7 +14,7 @@
 
 const unsigned long SEND_INTERVAL_MS = 60000;
 
-DhtSensor sensor(DHTPIN, DHTTYPE);
+DhtSensor sensor(DHTPIN, DHTTYPE, TEMPERATURE_OFFSET, HUMIDITY_OFFSET);
 
 const char* ssid = STASSID;
 const char* password = STAPSK;

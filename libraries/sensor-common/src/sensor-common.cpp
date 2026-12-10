@@ -56,8 +56,8 @@ bool DhtSensor::read(Reading& reading) {
     return false;
   }
 
-  reading.temperature = temperatureEvent.temperature;
-  reading.humidity = humidityEvent.relative_humidity;
+  reading.temperature = temperatureEvent.temperature + temperatureOffset_;
+  reading.humidity = constrain(humidityEvent.relative_humidity + humidityOffset_, 0.0f, 100.0f);
   reading.dewPoint = computeDewPoint(reading.temperature, reading.humidity);
 
   Serial.printf("[DHT] Temperature: %f\n", reading.temperature);
