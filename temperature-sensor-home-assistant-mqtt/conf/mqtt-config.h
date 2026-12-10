@@ -4,5 +4,5 @@
 #define MQTT_USER "your-mqtt-user"
 #define MQTT_PASSWORD "your-mqtt-password"
 // Unique per device; used in topics and as MQTT client id
-#define MQTT_DEVICE_ID "temperature-sensor-1"
+#define MQTT_DEVICE_ID "temperature-sensor-esp8266"
 #endif

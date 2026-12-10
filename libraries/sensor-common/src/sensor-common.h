@@ -22,7 +22,10 @@ String readingToJson(const Reading& reading);
 
 class DhtSensor {
 public:
-  DhtSensor(uint8_t pin, uint8_t type) : dht_(pin, type) {}
+  // Offsets are added to the raw readings to correct for sensor inaccuracy
+  // (calibrate against a reference thermometer / hygrometer).
+  DhtSensor(uint8_t pin, uint8_t type, float temperatureOffset = 0.0f, float humidityOffset = 0.0f)
+      : dht_(pin, type), temperatureOffset_(temperatureOffset), humidityOffset_(humidityOffset) {}
 
   void begin();
 
@@ -35,4 +38,6 @@ public:
 private:
   DHT_Unified dht_;
   uint32_t minDelayMs_ = 0;
+  float temperatureOffset_;
+  float humidityOffset_;
 };

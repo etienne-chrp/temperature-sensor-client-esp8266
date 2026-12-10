@@ -23,3 +23,16 @@ Install via the Arduino Library Manager (or `arduino-cli lib install`):
 - [DHT sensor library](https://github.com/adafruit/DHT-sensor-library)
 - [Adafruit Unified Sensor](https://github.com/adafruit/Adafruit_Sensor)
 - [Adafruit MQTT Library](https://github.com/adafruit/Adafruit_MQTT_Library) (MQTT sketch only)
+
+## Calibration
+
+The DHT sensor can be off from reality. To correct it:
+
+1. Leave the sensor next to a trustworthy reference thermometer/hygrometer for about 30 minutes, away from drafts, sun and heat sources.
+2. Compare the sensor reading (serial monitor, `[DHT] Temperature` / `[DHT] Humidity`) with the reference.
+3. Set the difference (reference - sensor) in the sketch's `conf/sensor-config.h`. Negative values are fine:
+
+       #define TEMPERATURE_OFFSET -1.5f  // °C, sensor reads 1.5 too high
+       #define HUMIDITY_OFFSET    +4.0f  // %RH, sensor reads 4 too low
+
+4. Re-flash the sketch.
