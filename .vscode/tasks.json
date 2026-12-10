@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": {
+      "FQBN": "esp8266:esp8266:nodemcuv2:xtal=80,vt=flash,exception=disabled,stacksmash=disabled,ssl=all,mmu=3232,non32xfer=fast,eesz=4M2M,led=2,ip=lm2f,dbg=Disabled,lvl=None____,wipe=none,baud=9600",
+      "PORT": "/dev/ttyUSB0"
+    }
+  },
+  "tasks": [
+    {
+      "label": "build: temperature-sensor-client",
+      "type": "shell",
+      "command": "arduino-cli compile --libraries ./libraries --fqbn \"$FQBN\" --build-path output/temperature-sensor-client temperature-sensor-client",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "upload: temperature-sensor-client",
+      "type": "shell",
+      "command": "arduino-cli upload --fqbn \"$FQBN\" --port \"$PORT\" --input-dir output/temperature-sensor-client temperature-sensor-client",
+      "dependsOn": "build: temperature-sensor-client",
+      "problemMatcher": []
+    }
+  ]
+}
