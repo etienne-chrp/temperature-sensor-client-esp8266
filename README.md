@@ -15,4 +15,11 @@ Or, with `arduino-cli`, point the compiler at it directly:
 
     arduino-cli compile --libraries ./libraries --fqbn esp8266:esp8266:nodemcuv2 temperature-sensor-client
 
-The MQTT sketch additionally needs the `Adafruit MQTT Library`.
+## Required libraries
+
+Install via the Arduino Library Manager (or `arduino-cli lib install`):
+
+- [ESP8266 Arduino core](https://github.com/esp8266/Arduino) (`ESP8266WiFi`, `ESP8266HTTPClient`)
+- [DHT sensor library](https://github.com/adafruit/DHT-sensor-library)
+- [Adafruit Unified Sensor](https://github.com/adafruit/Adafruit_Sensor)
+- [Adafruit MQTT Library](https://github.com/adafruit/Adafruit_MQTT_Library) (MQTT sketch only)
